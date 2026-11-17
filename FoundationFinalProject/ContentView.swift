@@ -3,20 +3,27 @@ import Notion
 
 struct ContentView: View {
     
+    @State var practices: [NotionPractice] = []
+    
     let bearerToken = ProcessInfo.processInfo.environment["BEARER_TOKEN"]!
     
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        
+        List {
+            ForEach(practices) { practice in
+                PracticeRowView(practice: practice)
+            }
         }
-        .padding()
         .task {
-            let client = NotionClient(
-                bearerToken: bearerToken
-            )
+            do {
+                let client = NotionClient(
+                    bearerToken: bearerToken
+                )
+                practices = try await client.fetchPages(ofType: NotionPractice.self)
+            } catch {
+                print(error)
+            }
+            
         }
     }
 }

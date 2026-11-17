@@ -54,7 +54,7 @@
       <EnvironmentVariables>
          <EnvironmentVariable
             key = "BEARER_TOKEN"
-            value = ""
+            value = "REDACTED"
             isEnabled = "YES">
          </EnvironmentVariable>
       </EnvironmentVariables>
