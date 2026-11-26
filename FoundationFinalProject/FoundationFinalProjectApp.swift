@@ -4,7 +4,17 @@ import SwiftUI
 struct FoundationFinalProjectApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TabView {
+                ContentView()
+                    .tabItem {
+                        Label("Instruções", systemImage: "book.fill")
+                    }
+
+                CategoryView()
+                    .tabItem {
+                        Label("Categorias", systemImage: "square.grid.2x2.fill")
+                    }
+            }
         }
     }
 }

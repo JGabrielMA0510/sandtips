@@ -8,9 +8,13 @@
 import Foundation
 import Notion
 
-@NotionPage("Practice")
+@NotionPage("practices")
 struct NotionPractice: Identifiable {
-    @NotionProperty("imagem") var image: URL?
     @NotionTitleProperty("nome") var name: String
     @NotionProperty("descricao") var descricao: String
+    @NotionProperty("texto principal") var textoPrincipal: String
+    @NotionProperty("beneficios") var beneficios: String
+    @NotionProperty("consequencias") var consequencias: String
+    @NotionProperty("imagem") var image: URL?
+    @NotionRelationIDs("categorias") var categoriaIDs: [UUID]
 }

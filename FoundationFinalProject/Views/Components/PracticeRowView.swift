@@ -8,9 +8,7 @@ struct PracticeRowView: View {
             AsyncImage(url: practice.image) { phase in
                 switch phase {
                 case .success(let image):
-                    image
-                        .resizable()
-                        .scaledToFill()
+                    image.resizable().scaledToFill()
                 case .failure:
                     Image(systemName: "photo")
                         .foregroundStyle(.secondary)
@@ -39,19 +37,4 @@ struct PracticeRowView: View {
         }
         .padding(.vertical, 4)
     }
-}
-
-#Preview {
-    // Pré-visualização sem rede: usa um NotionPractice decodificado de um JSON mínimo.
-    let json = """
-    {
-      "id": "00000000-0000-0000-0000-000000000001",
-      "properties": {
-        "Título": { "title": [{ "plain_text": "Exemplo de practice" }] },
-        "Descrição": { "rich_text": [{ "plain_text": "Descrição vinda do database." }] }
-      }
-    }
-    """
-    let practice = try! JSONDecoder().decode(NotionPractice.self, from: Data(json.utf8))
-    return List { PracticeRowView(practice: practice) }
 }
