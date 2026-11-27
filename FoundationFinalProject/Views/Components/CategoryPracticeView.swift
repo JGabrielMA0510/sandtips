@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Notion
 
 struct CategoryPracticeView: View {
     let category: NotionCategory
@@ -57,9 +58,21 @@ struct CategoryPracticeView: View {
     }
 
     private func load() async {
+        guard let token = ProcessInfo.processInfo.environment["BEARER_TOKEN"],
+              !token.isEmpty else {
+            errorMessage = "Defina BEARER_TOKEN em Edit Scheme → Run → Arguments → Environment Variables."
+            isLoading = false
+            return
+        }
+
         isLoading = true
         do {
-            practices = try await APIService.shared.fetchPractices(categoryID: category.id)
+            let client = NotionClient(bearerToken: token)
+            let filter = NotionFilter.relation("categorias", .contains(category.id))
+            practices = try await client.fetchPages(
+                ofType: NotionPractice.self,
+                filter: filter
+            )
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription

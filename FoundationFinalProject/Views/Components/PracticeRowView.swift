@@ -10,7 +10,7 @@ struct PracticeRowView: View {
                 case .success(let image):
                     image.resizable().scaledToFill()
                 case .failure:
-                    Image(systemName: "photo")
+                    Image(systemName: "")
                         .foregroundStyle(.secondary)
                 case .empty:
                     ProgressView()

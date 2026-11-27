@@ -12,15 +12,15 @@ struct PracticeCardView: View {
                         case .success(let image):
                             image.resizable().scaledToFill()
                         default:
-                            Color.yellow.opacity(0.45)
+                            Color.white.opacity(100)
                         }
                     }
                 } else {
                     Image(systemName: "book.fill")
                         .font(.system(size: 28))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.black)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(Color.yellow.opacity(0.45))
+                        .background(Color.white.opacity(100))
                 }
             }
             .frame(height: 140)
@@ -39,7 +39,7 @@ struct PracticeCardView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .background(Color.yellow.opacity(0.40))
+        .background(Color.yellow.opacity(100))
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }

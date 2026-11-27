@@ -1,4 +1,5 @@
 import SwiftUI
+import Notion
 
 struct ContentView: View {
     @State private var practices: [NotionPractice] = []
@@ -55,9 +56,17 @@ struct ContentView: View {
     }
 
     private func load() async {
+        guard let token = ProcessInfo.processInfo.environment["BEARER_TOKEN"],
+              !token.isEmpty else {
+            errorMessage = "Defina BEARER_TOKEN em Edit Scheme → Run → Arguments → Environment Variables."
+            isLoading = false
+            return
+        }
+
         isLoading = true
         do {
-            practices = try await APIService.shared.fetchPractices()
+            let client = NotionClient(bearerToken: token)
+            practices = try await client.fetchPages(ofType: NotionPractice.self)
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription

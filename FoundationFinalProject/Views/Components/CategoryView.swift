@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Notion
 
 /// Tela separada só das categorias. O toque abre a leitura filtrada do assunto.
 struct CategoryView: View {
@@ -50,9 +51,17 @@ struct CategoryView: View {
     }
 
     private func load() async {
+        guard let token = ProcessInfo.processInfo.environment["BEARER_TOKEN"],
+              !token.isEmpty else {
+            errorMessage = "Defina BEARER_TOKEN em Edit Scheme → Run → Arguments → Environment Variables."
+            isLoading = false
+            return
+        }
+
         isLoading = true
         do {
-            categories = try await APIService.shared.fetchCategories()
+            let client = NotionClient(bearerToken: token)
+            categories = try await client.fetchPages(ofType: NotionCategory.self)
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
