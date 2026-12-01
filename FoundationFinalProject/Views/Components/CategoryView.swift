@@ -8,7 +8,6 @@
 import SwiftUI
 import Notion
 
-/// Tela separada só das categorias. O toque abre a leitura filtrada do assunto.
 struct CategoryView: View {
     @State private var categories: [NotionCategory] = []
     @State private var errorMessage: String?
@@ -32,13 +31,14 @@ struct CategoryView: View {
                         Text("Ainda não há categorias no Notion.")
                     }
                 } else {
-                    List(categories) { category in
+                    ForEach(categories) { category in
                         NavigationLink {
                             CategoryPracticeView(category: category)
                         } label: {
                             CategoryRowView(category: category)
                         }
                         .buttonStyle(.plain)
+        
                     }
                     .listStyle(.plain)
                 }

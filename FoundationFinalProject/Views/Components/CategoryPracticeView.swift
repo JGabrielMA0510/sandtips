@@ -14,6 +14,7 @@ struct CategoryPracticeView: View {
     @State private var practices: [NotionPractice] = []
     @State private var errorMessage: String?
     @State private var isLoading = true
+    private let columns = [GridItem(.flexible(), spacing: 12),]
 
     var body: some View {
         Group {
@@ -32,22 +33,24 @@ struct CategoryPracticeView: View {
                     Text("Ainda não há práticas ligadas a \(category.name) no App.")
                 }
             } else {
-                List {
-                    Section {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 12) {
                         Text("Leitura sobre \(category.name)")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
-                    }
 
-                    Section {
-                        ForEach(practices) { practice in
-                            NavigationLink {
-                                Practiceview(practice: practice)
-                            } label: {
-                                PracticeRowView(practice: practice)
+                        LazyVGrid(columns: columns, spacing: 12) {
+                            ForEach(practices) { practice in
+                                NavigationLink {
+                                    Practiceview(practice: practice)
+                                } label: {
+                                    PracticeCardView(practice: practice)
+                                }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
+                    .padding()
                 }
             }
         }

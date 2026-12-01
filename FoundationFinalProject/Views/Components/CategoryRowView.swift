@@ -7,7 +7,7 @@ struct CategoryRowView: View {
         switch category.name.lowercased() {
         case "conceito": return "lightbulb"
         case "desenvolver": return "hammer"
-        case "design": return "paintbrush"
+        case "design": return "pencil"
         default: return "book.fill"
         }
     }
@@ -26,7 +26,6 @@ struct CategoryRowView: View {
             
             Text(category.name)
                 .font(.headline)
-                .padding(0)
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.leading)
                 .lineLimit(2)
@@ -35,6 +34,7 @@ struct CategoryRowView: View {
         .padding(12)
         .background(Color(red: 251/255, green: 178/255, blue: 69/255))
         .clipShape(RoundedRectangle(cornerRadius: 16))
+        .padding(10)
     }
 }
 

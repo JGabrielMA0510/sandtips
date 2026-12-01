@@ -7,14 +7,16 @@ struct FoundationFinalProjectApp: App {
             TabView {
                 ContentView()
                     .tabItem {
-                        Label("Instruções", systemImage: "book.fill")
+                        Label("Instruções", systemImage: "document.fill")
                     }
 
                 CategoryView()
                     .tabItem {
-                        Label("Categorias", systemImage: "square.grid.2x2.fill")
+                        Label("Categorias", systemImage: "magnifyingglass")
                     }
+            
             }
+            .tint(.orange)
         }
     }
 }
